@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Website</title>
+
+<style>
+/* GENERAL */
+body {
+    margin: 0;
+    font-family: Arial;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0a2540;
+    color: white;
+    padding: 15px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    color: white;
+    background: linear-gradient(to right, #007cf0, #00dfd8);
+    animation: fadeIn 2s;
+}
+
+/* CONTENT */
+.content {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #f4f4f4;
+    padding: 30px;
+    width: 200px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.1);
+}
+
+/* FORM */
+form input, form textarea {
+    width: 80%;
+    max-width: 400px;
+    padding: 10px;
+}
+
+form button {
+    padding: 10px 20px;
+    background: #007cf0;
+    color: white;
+    border: none;
+}
+
+/* ANIMATIONS */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        flex-direction: column;
+        background: #0a2540;
+        position: absolute;
+        right: 0;
+        top: 60px;
+        width: 200px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>BizPro</h2>
+    <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <h1>We Grow Your Business</h1>
+    <p>Modern solutions for success 🚀</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="content hidden">
+    <h2>Our Services</h2>
+    <div class="cards">
+        <div class="card">💻 Web Design</div>
+        <div class="card">📈 Marketing</div>
+        <div class="card">📊 Consulting</div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="content hidden">
+    <h2>About Us</h2>
+    <p>We help businesses grow using modern technology and smart strategies.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="content hidden">
+    <h2>Contact Us</h2>
+    <form onsubmit="return submitForm()">
+        <input type="text" placeholder="Your Name" required><br><br>
+        <input type="email" placeholder="Your Email" required><br><br>
+        <textarea placeholder="Your Message" required></textarea><br><br>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<script>
+// MOBILE MENU
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("show");
+}
+
+// CONTACT FORM
+function submitForm() {
+    alert("Message sent successfully! ✅");
+    return false;
+}
+
+// SCROLL ANIMATION
+const elements = document.querySelectorAll(".hidden");
+
+function showOnScroll() {
+    elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) {
+            el.classList.add("show");
+        }
+    });
+}
+
+window.addEventListener("scroll", showOnScroll);
+</script>
+
+</body>
+</html>
